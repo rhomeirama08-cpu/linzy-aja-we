@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINZY - Game Space Versi Gw</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#070303;color:#fff;max-width:480px;margin:auto;padding-bottom:90px;overflow-x:hidden}
+@keyframes neon{0%,100%{text-shadow:0 0 10px #ff2222,0 0 30px #ff2222;transform:scale(1)}50%{text-shadow:0 0 20px #ff2222,0 0 60px #ff0000;transform:scale(1.05)}}
+@keyframes denyut{0%,100%{transform:scale(1);box-shadow:0 0 10px #ff2222}50%{transform:scale(1.08);box-shadow:0 0 30px #ff2222}}
+@keyframes goyang{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-5deg)}75%{transform:translateY(5px) rotate(5deg)}}
+@keyframes muncul{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes muter{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes kedip{0%,100%{opacity:1}50%{opacity:0.4}}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(45deg,#070303,#2a0000,#070303,#1a0000);background-size:300% 300%;z-index:-1}
+.top{display:flex;justify-content:space-between;padding:12px;animation:muncul .5s}.top h2 span{color:#ff2222}.chip{background:#1c1c1c;padding:7px 12px;border-radius:20px;font-size:13px}
+.hero{text-align:center}.zbig{font-size:150px;font-weight:900;color:#1a0000;-webkit-text-stroke:4px #ff2222;line-height:1;animation:neon 2s infinite}
+.btnMulai{background:#7a0000;border:2px solid #ff2222;color:#fff;padding:12px 22px;border-radius:8px;font-weight:900;margin-top:-12px;animation:denyut 1.5s infinite}
+.tabs{display:flex;margin:14px 12px}.t{flex:1;padding:12px;text-align:center;font-weight:700;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}.t.on{background:#6b0000;border:1px solid #ff2222;box-shadow:0 0 15px #ff2222}.t.off{background:#2a2a2a}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px}
+.card{background:#140a0add;border:1px solid #333;border-radius:12px;padding:10px;text-align:center;animation:muncul .6s}
+.oval{width:82px;height:44px;border:3px solid #ff2222;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-weight:900;position:relative}
+.oval::after{content:"";position:absolute;inset:-6px;border:2px dashed #ff222266;border-radius:50%;animation:muter 6s linear infinite}
+.bar{height:7px;background:#222;border-radius:5px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff2222,#ff8888);transition:width .8s}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mini div{background:#1e1e1e;border-radius:10px;padding:9px;font-size:11px;text-align:center}.mini div:active{transform:scale(.9);background:#ff2222}
+.game{background:#1a1a1a;border-radius:14px;padding:10px;margin:10px 12px;display:flex;align-items:center;gap:10px;animation:muncul .7s}
+.game button{margin-left:auto;background:#16a34a;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:700;animation:denyut 2s infinite}
+#float{position:fixed;right:12px;top:45%;background:#ff2222;width:58px;height:58px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:26px;z-index:999;box-shadow:0 0 20px #ff2222;animation:goyang 1.5s infinite}
+#panel{position:fixed;top:60px;right:10px;background:#111;border:1px solid #ff2222;border-radius:14px;padding:12px;display:none;z-index:1000;width:180px;animation:muncul .3s}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333}
+.plus{width:42px;height:42px;background:#ff2222;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-28px;border:3px solid #070303;animation:denyut 1.5s infinite}
+.live{color:#00ff88;animation:kedip 1s infinite}
+</style>
+</head>
+<body>
+<div class="top"><h2>LINZY <span>Game</span></h2><span>07:57 51%</span><span class="chip">VIP</span><span class="chip">Tema</span><span class="chip">Atur</span></div>
+<div class="hero"><div class="zbig">Z</div><button class="btnMulai" onclick="mainGame('Game Pilihan Lu')">Mulai Bermain ➜</button><p style="margin-top:8px"><span class="live">● LIVE</span> FPS Monitor Aktif!</p></div>
+<div class="tabs"><div class="t on" onclick="showLobi()">Lobi</div><div class="t off" onclick="showDB()">Halaman Database</div></div>
+<div id="lobi">
+<div class="grid">
+<div><div class="card"><p>🏠 Home • Atur • Game</p><button style="width:100%;background:#222;color:#fff;border:none;padding:10px;border-radius:10px;margin-top:6px" onclick="cekJaringan()">📊 Panel Data</button><button style="width:100%;background:#222;color:#fff;border:none;padding:10px;border-radius:10px;margin-top:6px" onclick="cekJaringan()">〰️ Monitor Jaringan</button><button style="width:100%;background:#222;color:#fff;border:none;padding:10px;border-radius:10px;margin-top:6px" onclick="gantiWarna()">🎨 Warna Layar</button></div><div class="card"><div class="oval" id="cpuVal">1.80</div><p style="color:#ff2222">CPU GHz</p><p style="background:#6b0000;border-radius:20px;padding:5px">Mode Seimbang</p><div class="bar"><i id="cpuBar" style="width:44%"></i></div></div></div>
+<div style="text-align:center;padding-top:10px"><h1 style="font-size:65px;color:#2a0000;-webkit-text-stroke:2px #ff2222;animation:neon 2.5s infinite">ZY</h1><p style="color:#888;font-size:12px">Game Space<br>Versi GW Sendiri!</p><br><p>FPS: <b id="fpsBig" style="color:#ff2222">60</b></p><p>Suhu: <b id="suhuBig">36°C</b></p><p>Ping: <b id="pingBig">24ms</b></p><br><p>Volume 44%</p><div class="bar"><i style="width:44%"></i></div></div>
+<div><div class="card"><div class="oval" id="ramVal">67%</div><p style="color:#ff2222">RAM</p><p style="background:#6b0000;border-radius:20px;padding:5px">Mode Normal</p><div class="bar"><i id="ramBar" style="width:67%"></i></div></div><div class="mini"><div onclick="alert('Screenshot keambil!')">📸 Tangkap</div><div onclick="alert('Rotasi dikunci!')">🔄 Rotasi</div><div onclick="alert('Notifikasi disenyapkan!')">🔇 Senyap</div><div onclick="alert('Cahaya naik!')">💡 Cahaya</div><div onclick="gantiHz(this)">60Hz</div><div onclick="alert('WiFi: Stabil!')">📶 Wi-Fi</div><div onclick="penguat()">🚀 Penguat</div><div onclick="alert('Mode Fokus ON!')">🎯 Fokus</div><div style="grid-column:span 2;background:#ff2222" onclick="bersihin()">🧹 Bersihkan</div></div></div>
+</div>
+<div class="game"><div><b>Free Fire</b><br><span style="color:#aaa;font-size:12px">120Hz • Ultra • <span id="fpsFF">60</span> FPS</span></div><button onclick="mainGame('Free Fire')">MAIN</button></div>
+<div class="game"><div><b>Mobile Legends</b><br><span style="color:#aaa;font-size:12px">90Hz • Ultra • <span id="fpsML">59</span> FPS</span></div><button onclick="mainGame('Mobile Legends')">MAIN</button></div>
+<div class="game"><div><b>PUBG Mobile</b><br><span style="color:#aaa;font-size:12px">60Hz • Smooth • <span id="fpsPUBG">58</span> FPS</span></div><button onclick="mainGame('PUBG Mobile')">MAIN</button></div>
+<div class="card" style="margin:10px 12px;text-align:left"><b>⚗️ Game Lab - Tes Layar</b><p style="color:#aaa;font-size:12px">Geser jari lu di kotak hitam, cek dead zone!</p><div id="lab" style="height:120px;background:#000;border-radius:10px;margin-top:8px;display:flex;align-items:center;justify-content:center;color:#777;text-align:center">Sentuh & geser di sini!</div></div>
+</div>
+<div id="db" style="display:none;padding:0 12px"><div class="card" style="text-align:left"><b>📚 Database Game Lu</b><p style="color:#aaa">Total: 3 game • 2.1 GB</p><p style="margin-top:10px">Free Fire - 1.2 GB<br>Mobile Legends - 0.6 GB<br>PUBG Mobile - 0.3 GB</p><button style="width:100%;background:#ff2222;color:#fff;border:none;padding:12px;border-radius:10px;margin-top:10px" onclick="alert('Game baru ditambah!')">+ Tambah Game Baru</button></div></div>
+<div id="float" onclick="togglePanel()">🎮</div>
+<div id="panel"><b>🎮 Tools Pas Main</b><p style="font-size:13px;margin-top:8px">FPS: <span id="fpsPanel">60</span><br>Suhu: <span id="suhuPanel">36°C</span><br>Ping: <span id="pingPanel">24ms</span><br>RAM: <span id="ramPanel">67%</span></p><button style="width:100%;background:#ff2222;color:#fff;border:none;padding:10px;border-radius:10px;margin-top:8px" onclick="bersihin()">🧹 Bersihkan RAM</button><button style="width:100%;background:#222;color:#fff;border:none;padding:10px;border-radius:10px;margin-top:6px" onclick="alert('Notifikasi diblokir!')">🔕 Blokir Notif</button><button style="width:100%;background:#222;color:#fff;border:none;padding:10px;border-radius:10px;margin-top:6px" onclick="togglePanel()">Tutup</button></div>
+<div class="bottom"><span>🏠</span><span>🎮</span><div class="plus" onclick="alert('Tambah game!')">+</div><span>📊</span><span>👤</span></div>
+<script>
+let fps=60,suhu=36,ping=24,ram=67,cpu=1.80;
+setInterval(()=>{fps=55+Math.floor(Math.random()*10);suhu=35+Math.floor(Math.random()*4);ping=18+Math.floor(Math.random()*20);ram=60+Math.floor(Math.random()*15);cpu=(1.6+Math.random()*0.5).toFixed(2);
+document.getElementById('fpsBig').innerText=fps;document.getElementById('suhuBig').innerText=suhu+"°C";document.getElementById('pingBig').innerText=ping+"ms";
+document.getElementById('cpuVal').innerText=cpu;document.getElementById('ramVal').innerText=ram+"%";document.getElementById('ramBar').style.width=ram+"%";document.getElementById('cpuBar').style.width=(cpu/2.5*100)+"%";
+document.getElementById('fpsFF').innerText=fps;document.getElementById('fpsML').innerText=fps-1;document.getElementById('fpsPUBG').innerText=fps-2;
+document.getElementById('fpsPanel').innerText=fps;document.getElementById('suhuPanel').innerText=suhu+"°C";document.getElementById('pingPanel').innerText=ping+"ms";document.getElementById('ramPanel').innerText=ram+"%";},1500);
+function mainGame(g){document.getElementById('float').style.display='flex';alert(g+' dibuka! Tombol melayang muncul!');}
+function togglePanel(){let p=document.getElementById('panel');p.style.display=p.style.display=='block'?'none':'block';}
+function bersihin(){ram=42;document.getElementById('ramVal').innerText='42%';alert('RAM dibersihkan! 67% -> 42%! NGEBUT!');}
+function penguat(){alert('Penguat ON! FPS dikunci 60!');}
+function cekJaringan(){alert('Ping '+ping+'ms - '+(ping<30?'STABIL, GAS!':'LAG!'));}
+function gantiWarna(){document.body.style.background=document.body.style.background=='rgb(7, 3, 3)'?'#0a0a20':'#070303';}
+function gantiHz(e){e.innerText=e.innerText=='60Hz'?'90Hz':e.innerText=='90Hz'?'120Hz':'60Hz';}
+function showLobi(){document.getElementById('lobi').style.display='block';document.getElementById('db').style.display='none';}
+function showDB(){document.getElementById('lobi').style.display='none';document.getElementById('db').style.display='block';}
+let lab=document.getElementById('lab');lab.addEventListener('touchmove',e=>{lab.style.background='#1a0000';lab.innerText='Ke-detek! X:'+Math.floor(e.touches[0].clientX)+' Y:'+Math.floor(e.touches[0].clientY);});
+</script>
+</body>
+</html>
